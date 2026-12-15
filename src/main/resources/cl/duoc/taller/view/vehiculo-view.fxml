@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.taller.controller.VehiculoController"
+      styleClass="app-root" spacing="12" prefWidth="960" prefHeight="520">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Vehículos registrados" styleClass="title"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox spacing="10" prefWidth="320" minWidth="320" styleClass="form-card">
+            <Label text="Datos del vehículo" styleClass="section-title"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Patente *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPatente" promptText="AB1234 o BBBB12" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Marca *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMarca" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Modelo *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtModelo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Año *" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAnio" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Propietario *" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPropietario" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Teléfono *" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefono" promptText="912345678" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox spacing="8">
+                <Button fx:id="btnGuardar" text="Registrar" defaultButton="true" styleClass="btn-primary" onAction="#onGuardar"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colPatente" text="Patente" prefWidth="80"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="90"/>
+                    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="90"/>
+                    <TableColumn fx:id="colAnio" text="Año" prefWidth="55"/>
+                    <TableColumn fx:id="colPropietario" text="Propietario" prefWidth="140"/>
+                    <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="95"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" styleClass="btn-danger" onAction="#onEliminar"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Volver" onAction="#onCerrar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true" styleClass="mensaje"/>
+</VBox>

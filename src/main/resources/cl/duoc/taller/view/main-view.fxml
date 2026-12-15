@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.taller.controller.MainController"
+      styleClass="app-root" spacing="12" prefWidth="1040" prefHeight="680">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <VBox styleClass="header" spacing="2">
+        <Label text="TALLER MECÁNICO" styleClass="eyebrow"/>
+        <Label text="Órdenes de servicio" styleClass="title"/>
+        <Label text="Registra, edita y sigue el estado de los trabajos del taller." styleClass="subtitle"/>
+    </VBox>
+
+    <!-- Resumen por estado -->
+    <HBox spacing="10">
+        <VBox styleClass="kpi" HBox.hgrow="ALWAYS">
+            <Label text="Pendientes" styleClass="kpi-titulo"/>
+            <Label fx:id="lblPendientes" text="0" styleClass="kpi-valor"/>
+        </VBox>
+        <VBox styleClass="kpi" HBox.hgrow="ALWAYS">
+            <Label text="En proceso" styleClass="kpi-titulo"/>
+            <Label fx:id="lblEnProceso" text="0" styleClass="kpi-valor"/>
+        </VBox>
+        <VBox styleClass="kpi" HBox.hgrow="ALWAYS">
+            <Label text="Terminadas" styleClass="kpi-titulo"/>
+            <Label fx:id="lblTerminadas" text="0" styleClass="kpi-valor"/>
+        </VBox>
+        <VBox styleClass="kpi" HBox.hgrow="ALWAYS">
+            <Label text="Entregadas" styleClass="kpi-titulo"/>
+            <Label fx:id="lblEntregadas" text="0" styleClass="kpi-valor"/>
+        </VBox>
+        <VBox styleClass="kpi, kpi-destacado" HBox.hgrow="ALWAYS">
+            <Label text="Total facturado (entregadas)" styleClass="kpi-titulo"/>
+            <Label fx:id="lblFacturado" text="—" styleClass="kpi-valor"/>
+        </VBox>
+    </HBox>
+
+    <!-- Acciones -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Button text="Nueva orden" styleClass="btn-primary" onAction="#onNueva"/>
+        <Button text="Editar" onAction="#onEditar"/>
+        <Button text="Avanzar estado" onAction="#onAvanzarEstado"/>
+        <Button text="Eliminar" styleClass="btn-danger" onAction="#onEliminar"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Exportar CSV" onAction="#onExportar"/>
+        <Button text="Vehículos…" onAction="#onVehiculos"/>
+    </HBox>
+
+    <!-- Búsqueda y filtros -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="Buscar:"/>
+        <TextField fx:id="txtBuscar" promptText="Patente o propietario" prefWidth="240"/>
+        <Label text="Estado:"/>
+        <ComboBox fx:id="cbFiltroEstado" promptText="Todos" prefWidth="150"/>
+        <Button text="Quitar filtros" onAction="#onQuitarFiltro"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Refrescar" onAction="#onRefrescar"/>
+    </HBox>
+
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="N°" prefWidth="50"/>
+            <TableColumn fx:id="colPatente" text="Patente" prefWidth="85"/>
+            <TableColumn fx:id="colVehiculo" text="Vehículo" prefWidth="160"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110"/>
+            <TableColumn fx:id="colIngreso" text="Ingreso" prefWidth="100"/>
+            <TableColumn fx:id="colEntrega" text="Entrega estimada" prefWidth="125"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
+            <TableColumn fx:id="colTotal" text="Total" prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true" styleClass="mensaje"/>
+    <Label fx:id="lblEstadoConexion" styleClass="status"/>
+</VBox>
