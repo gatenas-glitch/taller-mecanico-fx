@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+out/
+# Credenciales locales: nunca se suben
+src/main/resources/config.properties
